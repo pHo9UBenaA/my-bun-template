@@ -1,6 +1,13 @@
 name: Call Bun CI
 on: pull_request
 
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   call-bun-ci:
-    uses: pHo9UBenaA/gh-action-templates/.github/workflows/bun-ci.yml@master
+    name: Bun CI
+    uses: pHo9UBenaA/gh-action-templates/.github/workflows/bun-ci.yml@ac8266b50282c82e90ebb01ae2911625d0ca1246 # master
